@@ -2,7 +2,7 @@
 Each module has an Enabled setting, I won't bother mentioning these since they're self-explanatory.
 
 ### [Network]
-**Service:** IP and port ADB will try to connect to.  
+**Service:** IP and port adb will try to connect to.  
 Example: `127.0.0.1:62025`.
 
 ### [Combat]
