@@ -2,7 +2,7 @@
 Now modules without additional settings are all grouped under the Modules tab. All of them come disabled by default, if you want to enable any change it to `True`.
 
 ### [Network]
-**Service:** IP and port adb will try to connect to.  
+**Service:** IP and port adb will try to connect to in case you are using an emulator, otherwise put `PHONE`.  
 Example: `127.0.0.1:62025`.
 
 ### [Updates]
