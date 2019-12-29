@@ -2,7 +2,7 @@
 Now modules without additional settings are all grouped under the Modules tab. All of them come disabled by default, if you want to enable any change it to `True`.
 
 ### [Network]
-**Service:** IP and port adb will try to connect to.  
+**Service:** IP and port adb will try to connect to. Only necessary for Nox and very few others.  
 Example: `127.0.0.1:62025`.
 
 ### [Updates]
@@ -13,7 +13,7 @@ Default: `Release`.
 
 ### [Combat]
 **Map:** Map to automate combat on. Supports from world 1 to 8 and event maps, event maps must be prefixed with `E-`.  
-Default: `3-4`. Example: `E-SP3`.  
+Default: `3-4`. Example: `E-SP3`, `E-C3` or `E-A1`.  
 **OilLimit:** Below this threshold bot will stop sortieing.  
 Default: `1000`.  
 **RetireCycle:** Number of combats in-between each retirement (and enhancement) cycle.  
@@ -31,7 +31,7 @@ Collects completed missions.
 Only retires commons and rares, it uses in-game sorting filters so you shouldn't worry about it going insane.  
 
 ### [Events]
-_**Note:**_ Event maps such as Graf Spee are added as **combat** maps, not event. This is for events worth automating that are **not** normal maps such as events that add new enemies or mechanics to their levels.  
+_**Note:**_ Most event maps are added as **combat** maps, not event. This is for events worth automating that are **completely different** to normal maps such as events that add new enemies and mechanics to their levels (movement limitation isn't considered a mechanic).  
 
 **Event:** Name of the event to automate (only `Crosswave` is supported for now).  
 Default: `Crosswave`.  
