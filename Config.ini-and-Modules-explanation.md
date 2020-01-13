@@ -11,12 +11,24 @@ Default: `True`.
 **Channel:** Update channel it will check, `Release` for stable releases and `Development` for pre-releases.  
 Default: `Release`.  
 
+### [Assets]
+**Server:** Specify which server's assets the bot uses. Currently supported servers are `EN` and `JP`.  
+Default: `EN`.
+
 ### [Combat]
 **Map:** Map to automate combat on. Supports from world 1 to 8 and event maps, event maps must be prefixed with `E-`.  
 Default: `3-4`. Example: `E-SP3`, `E-C3` or `E-A1`.  
 **OilLimit:** Below this threshold bot will stop sortieing.  
 Default: `1000`.  
 **RetireCycle:** Number of combats in-between each retirement (and enhancement) cycle.  
+Default: `2`. 
+
+### [Headquarters]
+**Dorm:** Enables the dorm cleaning (collection of dorm tokens and affininty points) and dorm's supplies refilling functions.  
+Default: `False`.  
+**Academy:** Enables the skill levelling function: after a tactical class' lesson ends, the bot is able to keep them going on by starting a new session. If a ship achieves max skill level, no lesson is started.  
+Default: `False`.  
+**SkillBookTier:** Specify which skillbooks' tier the bot uses for ships' skill levelling. Allowed values: `1`, `2` and `3`.  
 Default: `2`.  
 
 ### [Modules]
