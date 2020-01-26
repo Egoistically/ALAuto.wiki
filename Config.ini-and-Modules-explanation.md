@@ -16,12 +16,20 @@ Default: `Release`.
 Default: `EN`.
 
 ### [Combat]
-**Map:** Map to automate combat on. Supports from world 1 to 8 and event maps, event maps must be prefixed with `E-`.  
+**Enabled:** Whether or not the script should farm on the map specified.  
+Default: `False`.  
+**Map:** Map to automate combat on. Supports from world 1 to 13 and event maps, event maps must be prefixed with `E-`.  
 Default: `3-4`. Example: `E-SP3`, `E-C3` or `E-A1`.  
+**BossFleet:** Whether or not the script should use your second fleet to defeat the map's boss.  
+Default: `False`.  
 **OilLimit:** Below this threshold bot will stop sortieing.  
 Default: `1000`.  
 **RetireCycle:** Number of combats in-between each retirement (and enhancement) cycle.  
-Default: `2`. 
+Default: `2`.  
+**RetreatAfter:** Specify the number of enemies to defeat before retreating from map. Useful for pr farming in later chapters. Be aware that if you input a number bigger than the kills required for the boss to spawn the script will attack it.  
+Default: `0`. (0 means clear map).  
+**SmallBossIcon:** Used for event maps where the boss fleet is a shipgirl with a small boss icon at her bottom right.  
+Default: `False`.
 
 ### [Headquarters]
 **Dorm:** Enables the dorm cleaning (collection of dorm tokens and affininty points) and dorm's supplies refilling functions.  
@@ -45,7 +53,11 @@ Only retires commons and rares, it uses in-game sorting filters so you shouldn't
 ### [Events]
 _**Note:**_ Most event maps are added as **combat** maps, not event. This is for events worth automating that are **completely different** to normal maps such as events that add new enemies and mechanics to their levels (movement limitation isn't considered a mechanic).  
 
-**Event:** Name of the event to automate (only `Crosswave` is supported for now).  
-Default: `Crosswave`.  
+**Enabled:** Whether or not the script should do the event's fights.  
+Default: `False`.  
+**Event:** Name of the event to automate (only `Crosswave` and `Royal_Maids` are supported for now).  
+Default: `Royal_Maids`.  
 **Levels:** List of levels you want to automate in the event. H is hard, N is normal and E is easy.    
-Default: `EX,H,N,E`. Example: `EX,H,N`.
+Default: `EX,H,N,E`. Example: `EX,H,N`.  
+**IgnoreRateUp:** This setting lets you automate the specified level indefinitely, even after the daily 15 fights.  
+Default: `False`.  
