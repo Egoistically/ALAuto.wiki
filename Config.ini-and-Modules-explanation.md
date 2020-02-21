@@ -28,7 +28,11 @@ Default: `1000`.
 Default: `2`.  
 **RetreatAfter:** Specify the number of enemies to defeat before retreating from map. Useful for pr farming in later chapters. Be aware that if you input a number bigger than the kills required for the boss to spawn the script will attack it.  
 Default: `0`. (0 means clear map).  
+**HideSubsHuntingRange:** Whether the bot should hide or not the submarines' hunting range. Only needed if you are farming event maps with submarines and with the option `SirenElites` set to `True`.  
+Default: `False`.  
 **SmallBossIcon:** Used for event maps where the boss fleet is a shipgirl with a small boss icon at her bottom right.  
+Default: `False`.  
+**SirenElites:** Whether the bot should detect or ignore elite units. Only useful for event maps.  
 Default: `False`.
 
 ### [Headquarters]
