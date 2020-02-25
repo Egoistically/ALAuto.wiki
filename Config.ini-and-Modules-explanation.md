@@ -1,5 +1,5 @@
 ## Config
-Now modules without additional settings are all grouped under the Modules tab. All of them come disabled by default, if you want to enable any change it to `True`.
+Modules without additional settings are all grouped under the Modules tab. All of them come disabled by default, if you want to enable any change it to `True`.
 
 ### [Network]
 **Service:** IP and port adb will try to connect to. Only necessary for Nox and very few others.  
@@ -20,6 +20,8 @@ Default: `EN`.
 Default: `False`.  
 **Map:** Map to automate combat on. Supports from world 1 to 13 and event maps, event maps must be prefixed with `E-`.  
 Default: `3-4`. Example: `E-SP3`, `E-C3` or `E-A1`.  
+**KillsBeforeBoss:** Number of enemies to be defeated before the boss spawns. This setting disables the search for boss fleet until it's really needed, saving time and cpu usage. It needs to be changed if you are farming an event map. If you're farming a story map leaving this value at `0` will make the bot use the right value taken from AL wiki.  
+Default: `0`.  
 **BossFleet:** Whether or not the script should use your second fleet to defeat the map's boss.  
 Default: `False`.  
 **OilLimit:** Below this threshold bot will stop sortieing.  
@@ -50,9 +52,15 @@ It does not check for requirements being met or not, be aware.
 **Enhancement:**
 Automatically enhances the first ship on your favorites list.  
 **Missions:**
-Collects completed missions.   
-**Retirement:**
-Only retires commons and rares, it uses in-game sorting filters so you shouldn't worry about it going insane.  
+Collects completed missions.  
+ 
+### [Retirement]
+**Enabled:** Whether the bot should retire ships or not. Only retires commons and rares, it uses in-game sorting filters so you shouldn't worry about it going insane.  
+Default: `False`.  
+**Rares:** Enables retirement for Rare ships.  
+Default: `False`.  
+**Commons:** Enables retirement for Common ships.  
+Default: `True`.  
 
 ### [Events]
 _**Note:**_ Most event maps are added as **combat** maps, not event. This is for events worth automating that are **completely different** to normal maps such as events that add new enemies and mechanics to their levels (movement limitation isn't considered a mechanic).  
