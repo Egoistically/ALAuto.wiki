@@ -2,7 +2,7 @@
 Modules without additional settings are all grouped under the Modules tab. All of them come disabled by default, if you want to enable any change it to `True`.
 
 ### [Network]
-**Service:** IP and port adb will try to connect to. Only necessary for Nox and very few others.  
+**Service:** IP and port adb will try to connect to (check your emulator's documentation for the correct port; the IP is usually the loopback address). If you are using a physical device through an usb connection, use your device's name instead of IP:PORT (you can obtain it by running `adb devices -l` while connected).  
 Example: `127.0.0.1:62025`.
 
 ### [Updates]
@@ -30,6 +30,10 @@ Default: `1000`.
 Default: `2`.  
 **RetreatAfter:** Specify the number of enemies to defeat before retreating from map. Useful for pr farming in later chapters. Be aware that if you input a number bigger than the kills required for the boss to spawn the script will attack it.  
 Default: `0`. (0 means clear map).  
+**IgnoreMysteryNodes:** Enables/disables the search for mystery nodes. Set it to `True` if you want the bot to not search for them.  
+Default: `False`.  
+**FocusOnMysteryNodes:** If set to `True`, the bot prioritizes mystery nodes over enemy nodes, which means that if there are mystery nodes present, the bot will first target them. You can use this option to force their collection.  
+Default: `False`.  
 **HideSubsHuntingRange:** Whether the bot should hide or not the submarines' hunting range. Only needed if you are farming event maps with submarines and with the option `SirenElites` set to `True`.  
 Default: `False`.  
 **SmallBossIcon:** Used for event maps where the boss fleet is a shipgirl with a small boss icon at her bottom right.  
