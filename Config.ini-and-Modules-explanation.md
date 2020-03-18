@@ -53,11 +53,15 @@ Default: `2`.
 **Commissions:**
 Checks if there are any urgent commissions, if there are none it will scroll down and tap the last daily one.  
 It does not check for requirements being met or not, be aware.  
-**Enhancement:**
-Automatically enhances the first ship on your favorites list.  
 **Missions:**
 Collects completed missions.  
- 
+
+### [Enhancement]  
+**Enabled:** Whether the bot should enhance ships or not. The bot picks the top leftmost ship from the pool of the favorite and enhanceable ones, so you need to first choose the ships you want to enhance and favorite them.  
+Default: `False`.  
+**SingleEnhancement:** The default behavior is to continue the enhancing procedure until either the selected ship is maxed out or there are no more materials to procede with the enhancement. Set this `True` to do only a single enhancement, i.e. consuming at most 12 common ships per enhancement.  
+Default: `False`  
+
 ### [Retirement]
 **Enabled:** Whether the bot should retire ships or not. Only retires commons and rares, it uses in-game sorting filters so you shouldn't worry about it going insane.  
 Default: `False`.  
