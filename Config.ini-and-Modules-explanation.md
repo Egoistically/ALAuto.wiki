@@ -34,6 +34,8 @@ Default: `0`. (0 means clear map).
 Default: `False`.  
 **FocusOnMysteryNodes:** If set to `True`, the bot prioritizes mystery nodes over enemy nodes, which means that if there are mystery nodes present, the bot will first target them. You can use this option to force their collection.  
 Default: `False`.  
+**ClearingMode:** If set to `True`, it disables the checks for ambushes normally done during combat. To be used only on story maps with in game clearing mode enabled. Fleet lock feature is **not** supported.  
+Default: `False`.  
 **HideSubsHuntingRange:** Whether the bot should hide or not the submarines' hunting range. Only needed if you are farming event maps with submarines and with the option `SirenElites` set to `True`.  
 Default: `False`.  
 **SmallBossIcon:** Used for event maps where the boss fleet is a shipgirl with a small boss icon at her bottom right.  
