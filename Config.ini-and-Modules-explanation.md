@@ -5,6 +5,10 @@ Modules without additional settings are all grouped under the Modules tab. All o
 **Service:** IP and port adb will try to connect to (check your emulator's documentation for the correct port; the IP is usually the loopback address). If you are using a physical device through an usb connection, use your device's name instead of IP:PORT (you can obtain it by running `adb devices -l` while connected).  
 Example: `127.0.0.1:62025`.
 
+### [Screenshot]
+**UseAScreenCap:** Enabling this option will make the bot use the binary [ascreencap](https://github.com/ClnViewer/Android-fast-screen-capture) to take the screenshots. The advantage is that the time needed to take a screenshot will be significantly cut down (a screenshot through `adb exec-out screencap -p` takes around 1.5s, while with ascreencap it can take less than 500ms). The downside is that the image returned by ascreencap has a color depth 24 bpp, while the assets are made screenshots with a bit depth of 32, so some match templating operations may fail to yield the expected results. It should be safe to use with the combat module.  
+Default: `False`.  
+
 ### [Updates]
 **Enabled:** Whether or not script should check for updates and **notify** them, this is not an auto updater.  
 Default: `True`.  
@@ -41,10 +45,14 @@ Default: `False`.
 **SmallBossIcon:** Used for event maps where the boss fleet is a shipgirl with a small boss icon at her bottom right.  
 Default: `False`.  
 **SirenElites:** Whether the bot should detect or ignore elite units. Only useful for event maps.  
-Default: `False`.
+Default: `False`.  
+**IgnoreMorale:** Whether the bot should continue farming even if the morale of the ships is low.  
+Default: `False`.  
+**LowMoodSleepTime:** Float value which specify the time (in hours) the bot has to be on standby (i.e. no fighting) in order to let shipgirls recover their morale.  
+Default: `1`.  
 
 ### [Headquarters]
-**Dorm:** Enables the dorm cleaning (collection of dorm tokens and affininty points) and dorm's supplies refilling functions.  
+**Dorm:** Enables the dorm cleaning (collection of dorm tokens and affinity points) and dorm's supplies refilling functions.  
 Default: `False`.  
 **Academy:** Enables the skill levelling function: after a tactical class' lesson ends, the bot is able to keep them going on by starting a new session. If a ship achieves max skill level, no lesson is started.  
 Default: `False`.  
@@ -71,6 +79,24 @@ Default: `False`.
 Default: `False`.  
 **Commons:** Enables retirement for Common ships.  
 Default: `True`.  
+
+### [Research]
+Enabled: False  
+AllowFreeProjects: True  
+AllowConsumingCoins: True  
+AllowConsumingCubes: False  
+WithoutRequirements: True  
+AwardMustContainPRBlueprint: False  
+30Minutes: True  
+1Hour: True  
+1Hour30Minutes: True  
+2Hours: True  
+2Hours30Minutes: True  
+4Hours: False  
+5Hours: False  
+6Hours: False  
+8Hours: False  
+12Hours: False  
 
 ### [Events]
 _**Note:**_ Most event maps are added as **combat** maps, not event. This is for events worth automating that are **completely different** to normal maps such as events that add new enemies and mechanics to their levels (movement limitation isn't considered a mechanic).  
