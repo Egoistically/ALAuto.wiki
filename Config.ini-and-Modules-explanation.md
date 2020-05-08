@@ -6,8 +6,11 @@ Modules without additional settings are all grouped under the Modules tab. All o
 Example: `127.0.0.1:62025`.
 
 ### [Screenshot]
-**UseAScreenCap:** Enabling this option will make the bot use the binary [ascreencap](https://github.com/ClnViewer/Android-fast-screen-capture) to take the screenshots. The advantage is that the time needed to take a screenshot will be significantly cut down (a screenshot through `adb exec-out screencap -p` takes around 1.5s, while with ascreencap it can take less than 500ms). The downside is that the image returned by ascreencap has a color depth 24 bpp, while the assets are made screenshots with a bit depth of 32, so some match templating operations may fail to yield the expected results. It should be safe to use with the combat module.  
-Default: `False`.  
+**Mode:** Specify what is to be used to take screenshots. The allowed modes are `SCREENCAP_PNG`, `SCREENCAP_RAW` and `AScreenCap`: the first two are made available by Android, while the third one is dependent on a [third party binary](https://github.com/ClnViewer/Android-fast-screen-capture).  
+_SCREENCAP_PNG_: This is equivalent to `adb exec-out screencap -p`, the command used to obtain a copy of the screen and convert it to the png format. This is the slowest option.  
+_SCREENCAP_RAW_: This is equivalent to `adb exec-out screencap`, the command used to obtain a copy of the screen as "raw" bytes which are then parsed by using numpy and opencv. This is faster than the previous option since it skips the conversion step.  
+_AScreenCap_: This option will make the bot use the binary [ascreencap](https://github.com/ClnViewer/Android-fast-screen-capture) to take the screenshots. This is the fastest option. The downside is that the image returned by ascreencap has a color depth 24 bpp, while the assets are made from screenshots with a bit depth of 32, so some match templating operations may fail to yield the expected results. It should be safe to use with the combat module.  
+Default: `SCREENCAP_PNG`.  
 
 ### [Updates]
 **Enabled:** Whether or not script should check for updates and **notify** them, this is not an auto updater.  
@@ -50,14 +53,20 @@ Default: `False`.
 Default: `False`.  
 **LowMoodSleepTime:** Float value which specify the time (in hours) the bot has to be on standby (i.e. no fighting) in order to let shipgirls recover their morale.  
 Default: `1`.  
+**SearchMode:** Specify which search method the bot will employ. Allowed values are `0` and `1`.  
+_0_: The bot searches for the triangles which represent the enemy type and for the level, the coordinates obtained are then translated, in order to point to the center of the cell. This means that an enemy is picked up as long as its type or its level are visible. The downside is that this option is heavier (since the bot will also search with resized assets) and it's more susceptible to false positives when the similarity threshold is lowered.  
+_1_: The bot searches for the triangles which represent the enemy type and for the level: for each finding a rectangle is drawn. An enemy is recognized as such if there is an intersection between a rectangle drawn from the enemy type and one drawn from the level: the center of this intersection is the enemy's coordinates. This improves the reliability and the performance of enemies' search. The downside is that both the triangles and the level must be visible for an enemy to be picked up.  
+Default: `1`.  
 
 ### [Headquarters]
-**Dorm:** Enables the dorm cleaning (collection of dorm tokens and affinity points) and dorm's supplies refilling functions.  
+**Dorm:** Enables the dorm cleaning (collection of dorm tokens and affinity points) and dorm's supplies refilling functions. The refilling procedure is fired when the supply bar is lower than 20% of its capacity.    
 Default: `False`.  
 **Academy:** Enables the skill levelling function: after a tactical class' lesson ends, the bot is able to keep them going on by starting a new session. If a ship achieves max skill level, no lesson is started.  
 Default: `False`.  
 **SkillBookTier:** Specify which skillbooks' tier the bot uses for ships' skill levelling. Allowed values: `1`, `2` and `3`.  
 Default: `2`.  
+**AvailableSupplies:** This list specify the supplies to be used to refill the dorm. The allowed values are `20000 10000 5000 3000 2000 1000`, which represent the food based on their contributions to the supplies bar (e.g. 1000 corresponds to oxy cola). The order in which they are listed specify which food should be used first.  
+Default: `5000 3000 2000 1000`.  
 
 ### [Modules]
 **Commissions:**
